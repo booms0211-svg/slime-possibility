@@ -26,8 +26,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="./assets/index-DWu9xRFY.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-FQOfe5p8.css">
+    <script type="module" crossorigin src="./assets/index-DeowpE9J.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BbcSAryY.css">
   </head>
   <body>
     <canvas id="scene"></canvas>
@@ -43,7 +43,7 @@
           <!-- 2026-11-19: the menu is Astryx's (ui/TitleMenu.js): 나의 세계, 시작하기, 대결 · 연습 모드 · 도감, the record, 설정 · 전체 화면 -->
           <div class="title__menu-root" id="title-menu"></div>
         </div>
-        <p class="title__help title__help--key"><b>WASD</b> 이동 · 일반 스킬은 자동 · <b>SPACE</b> 대시 · <b>Q E R</b> 전직 필살기 · <b>Esc</b> 일시정지</p>
+        <p class="title__help title__help--key"><b>WASD</b> 이동 · 일반 스킬은 자동 · <b>SPACE</b> 대시 · <b>Q E R</b> 전직 필살기 · <b>F</b> 오의 · <b>Esc</b> 일시정지</p>
         <p class="title__help title__help--touch">화면을 누른 채 끌면 이동 · 일반 스킬은 자동 · 오른쪽 아래 버튼으로 대시와 필살기 · <b>II</b> 일시정지</p>
       </section>
 
@@ -61,6 +61,8 @@
           <div class="lines" id="lines"></div>
           <div class="shapes" id="shapes" aria-label="형태 점수"></div>
           <p class="goal" id="goal"></p>
+          <!-- 심상 (2026-12-03): the image forming, or taken — its 성향, its name, its stage, how far to the next -->
+          <div class="imgp" id="imgp"><i class="imgp__icon" id="imgp-icon" aria-hidden="true"></i><b id="imgp-name"></b><span id="imgp-stage"></span><div class="imgp__bar"><i id="imgp-fill"></i></div></div>
         </div>
         <!-- 웨이브와 남은 시간은 위쪽 줄의 알약 하나, 레벨은 왼쪽 칸의 체력 아래 (2026-11-15, the user: "이거를 상단바에 합쳐서 안보이게 해줘. 너무 화면을 가려") -->
         <div class="hud__right">
@@ -87,6 +89,8 @@
       <div id="announce" class="announce"><em class="announce__warn" aria-hidden="true">WARNING</em><b id="announce-title"></b><span id="announce-sub"></span></div>
       <!-- 웨이브 중의 알림: 위쪽 줄 아래 작은 한 줄 (2026-11-14) -->
       <div id="toast" class="toast" role="status"><b id="toast-title"></b><span id="toast-sub"></span></div>
+      <!-- 오의의 이름: 화면을 가로지르는 가는 한 줄 (2026-12-03) -->
+      <div id="art-title" class="arttitle" aria-hidden="true"><span id="art-sub"></span><b id="art-name"></b><i></i></div>
 
       <!-- 이야기 -->
       <section id="story" class="screen story">
@@ -132,6 +136,22 @@
             <button class="btn btn--ghost" data-act="choice-more" id="choice-more">다른 후보 보기</button>
             <button class="btn btn--ghost" data-act="choice-defer" id="choice-defer">미루기</button>
             <span class="hint" id="choice-hint"></span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- 심상 (2026-12-03): 떠오른 심상을 받아들일지, 자란 심상이 무엇을 주는지, 이번 판에 겨냥할 심상 -->
+      <section id="image" class="screen modal">
+        <div class="image">
+          <header class="growth__head">
+            <h2 id="image-title">심상</h2>
+            <p class="growth__goal" id="image-sub"></p>
+          </header>
+          <div class="image__body" id="image-body"></div>
+          <footer class="growth__foot">
+            <button class="btn btn--primary" data-act="image-yes" id="image-yes">받아들이기</button>
+            <button class="btn btn--ghost" data-act="image-no" id="image-no">나중에</button>
+            <span class="hint" id="image-hint"></span>
           </footer>
         </div>
       </section>
@@ -261,6 +281,7 @@
           <nav class="codex__tabs" role="tablist">
             <button class="codex__tab" role="tab" data-act="codex-tab" data-tab="class">전직 <small id="codex-count"></small></button>
             <button class="codex__tab" role="tab" data-act="codex-tab" data-tab="fusion">융합 전직</button>
+            <button class="codex__tab" role="tab" data-act="codex-tab" data-tab="image">심상</button>
             <button class="codex__tab" role="tab" data-act="codex-tab" data-tab="line">계열 특징</button>
             <button class="codex__tab" role="tab" data-act="codex-tab" data-tab="foe">적과 상성</button>
           </nav>
