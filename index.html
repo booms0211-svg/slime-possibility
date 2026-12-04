@@ -26,25 +26,29 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="./assets/index-4e5Hefwo.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BbcSAryY.css">
+    <script type="module" crossorigin src="./assets/index-CMEBF-cI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bdm5wbfD.css">
   </head>
   <body>
     <canvas id="scene"></canvas>
 
     <div id="ui">
       <!-- 타이틀 -->
+      <!-- 2026-12-04: the slime itself stands free in the middle — it tries on every form it could become, and the
+           line under it says which. The name is above it; under it the ways to play (ui/TitleMenu.js, Astryx):
+           스토리 모드, 대결 모드 · 연습 모드; 나의 세계 and 도감 · 설정 in the top corners. -->
       <section id="title" class="screen title">
-        <div class="title__col">
+        <header class="title__top">
           <p class="title__kicker">균열의 숲 서바이벌</p>
-          <h1 class="title__name"><span>슬라임의</span><span class="title__big">가능성</span><i class="glint glint--a"></i><i class="glint glint--b"></i><i class="glint glint--c"></i></h1>
-          <p class="title__tag">무엇이든 될 수 있는 젤리 한 덩이.<br />열네 정령의 조각을 모아 전직하고, 균열을 닫으세요.</p>
-          <div class="title__lines" id="title-lines" aria-label="열네 계열"></div>
-          <!-- 2026-11-19: the menu is Astryx's (ui/TitleMenu.js): 나의 세계, 시작하기, 대결 · 연습 모드 · 도감, the record, 설정 · 전체 화면 -->
+          <h1 class="title__name"><span>슬라임의</span><span class="title__big">가능성</span><i class="glint glint--a"></i><i class="glint glint--b"></i></h1>
+          <p class="title__tag">무엇이든 될 수 있는 젤리 한 덩이</p>
+        </header>
+        <p class="title__form" id="title-form"><i aria-hidden="true"></i><b id="title-form-name">슬라임</b><span id="title-form-tier">기본형</span></p>
+        <div class="title__col">
           <div class="title__menu-root" id="title-menu"></div>
         </div>
-        <p class="title__help title__help--key"><b>WASD</b> 이동 · 일반 스킬은 자동 · <b>SPACE</b> 대시 · <b>Q E R</b> 전직 필살기 · <b>F</b> 오의 · <b>Esc</b> 일시정지</p>
-        <p class="title__help title__help--touch">화면을 누른 채 끌면 이동 · 일반 스킬은 자동 · 오른쪽 아래 버튼으로 대시와 필살기 · <b>II</b> 일시정지</p>
+        <p class="title__help title__help--key"><b>WASD</b> 이동 · <b>SPACE</b> 대시 · <b>Q E R</b> 필살기 · <b>F</b> 오의 · <b>Esc</b> 일시정지</p>
+        <p class="title__help title__help--touch">화면을 누른 채 끌면 이동 · 스킬은 저절로 나가요</p>
       </section>
 
       <!-- 전투 HUD -->
@@ -75,7 +79,7 @@
         </div>
         <div class="boss" id="boss">
           <div class="boss__head"><b id="boss-name">거대 멧돼지</b><span id="boss-title">어둠에 먹힌 숲의 주인</span></div>
-          <div class="boss__bar"><div class="boss__fill" id="boss-fill"></div></div>
+          <div class="boss__bar"><div class="boss__fill" id="boss-fill"></div><span class="boss__pct" id="boss-pct"></span></div>
         </div>
         <div class="hud__bottom">
           <div class="skills" id="skills"></div>
@@ -114,6 +118,8 @@
           <header class="growth__head">
             <h2><span id="growth-title">성장 선택</span> <small id="growth-count"></small></h2>
             <p class="growth__goal" id="growth-goal"></p>
+            <!-- 얻을 수 있는 심상 · 전직 변경 (2026-12-04): what the skills gathered so far have opened -->
+            <div class="growth__more" id="growth-more"></div>
           </header>
           <div class="cards" id="cards"></div>
           <footer class="growth__foot">
@@ -140,7 +146,7 @@
         </div>
       </section>
 
-      <!-- 심상 (2026-12-03): 떠오른 심상을 받아들일지, 자란 심상이 무엇을 주는지, 이번 판에 겨냥할 심상 -->
+      <!-- 심상 (2026-12-03): 얻을 수 있는 심상의 목록(고르고 바꾸기), 자란 심상이 무엇을 주는지, 이번 판에 겨냥할 심상 -->
       <section id="image" class="screen modal">
         <div class="image">
           <header class="growth__head">
@@ -184,7 +190,10 @@
         <div class="shop">
           <header class="shop__head">
             <h2><span id="shop-title">떠돌이 상점</span> <small id="shop-note">아이템은 스킬을 바꾸지 않고, 싸우는 방식을 바꿉니다</small></h2>
-            <div class="tally tally--gold tally--big"><i class="coin" aria-hidden="true"></i><b id="shop-gold">0</b></div>
+            <div class="shop__purse">
+              <div class="shop__hp" id="shop-hp" title="체력"><i id="shop-hp-bar"></i><span>체력</span><b id="shop-hp-n">0 / 0</b></div>
+              <div class="tally tally--gold tally--big"><i class="coin" aria-hidden="true"></i><b id="shop-gold">0</b></div>
+            </div>
           </header>
           <div class="offers" id="offers"></div>
           <h3 class="shop__sub">가방 <small id="bag-count">0 / 8</small></h3>
